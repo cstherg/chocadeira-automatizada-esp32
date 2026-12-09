@@ -6,18 +6,10 @@
 #include <math.h>
 #include <driver/gpio.h>
 
-// =========================================
-// CHOCADEIRA ESP32
-// VERSAO 5.0 - CIRCULACAO CONTINUA
-// SEM BUZZER
-// ESP32 classico (WROOM-32, conforme montagem original).
-// Antes de energizar cargas: validar interface de 3,3 V, estado OFF
-// durante reset e protecao termica independente. Testar sem 220 V.
-// =========================================
+// Chocadeira ESP32 — firmware V5.0
+// Validar interface 3,3 V, estado OFF no reset e proteção térmica independente. Testar sem 220 V.
 
-// =========================================
-// DISPLAY OLED
-// =========================================
+// Display oled
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
@@ -28,9 +20,7 @@ Adafruit_SSD1306 display(
 
 bool oledOK = false;
 
-// =========================================
-// PINAGEM
-// =========================================
+// Pinagem
 
 const int PIN_NTC = 34;
 
@@ -49,9 +39,7 @@ const int RELE_OVOSCOPIA = 23;
 const int RELE_LIGADO = LOW;
 const int RELE_DESLIGADO = HIGH;
 
-// =========================================
-// SENSOR NTC
-// =========================================
+// Sensor ntc
 
 const float R_FIXO = 10000.0;
 const float VCC = 3.3;
@@ -67,12 +55,9 @@ float tensao = 0;
 
 bool sensorOK = false;
 
-// =========================================
-// CONTROLE DE TEMPERATURA
-// =========================================
+// Controle de temperatura
 
-// Valores em decimos de grau: ovos de galinha, ar forcado.
-// Referencia: 99 a 100 F (aprox. 37,2 a 37,8 C); alvo 99,5 F.
+// Temperaturas em décimos de grau Celsius.
 const int TEMP_PADRAO = 375;
 const int TEMP_MIN = 374;
 const int TEMP_MAX = 377;
@@ -85,14 +70,10 @@ int setpointSalvo = TEMP_PADRAO;
 bool aquecimento = false;
 bool cooler = false;
 
-// =========================================
-// ROLAGEM AUTOMATICA
-// =========================================
+// Rolagem automatica
 
-// Temporizacao solicitada para demonstracao: 60 s parado, 12 s ligado.
-// A direcao depende do motor; um rele simples nao controla a inversao.
-// Antes de usar com ovos, validar curso mecanico, frequencia e protecoes.
-// Para o periodo final de incubacao (dia 18 em diante), desabilitar.
+// Temporização de demonstração; o relé não controla o sentido do motor.
+// Validar curso, frequência e proteções; desabilitar a rolagem a partir do dia 18.
 const bool ROLAGEM_HABILITADA = true;
 const unsigned long INTERVALO_ROLAGEM = 60000UL;
 const unsigned long TEMPO_ROLAGEM = 12000UL;
@@ -102,9 +83,7 @@ bool motorLigado = false;
 unsigned long ultimaRolagem = 0;
 unsigned long inicioMotor = 0;
 
-// =========================================
-// OVOSCOPIA
-// =========================================
+// Ovoscopia
 
 const unsigned long TEMPO_BOTAO_LONGO = 2000UL;
 const unsigned long TEMPO_OVOSCOPIA = 60000UL;
@@ -121,9 +100,7 @@ bool b4AcaoLonga = false;
 unsigned long instanteB4 = 0;
 unsigned long inicioB4 = 0;
 
-// =========================================
-// ALARME VISUAL
-// =========================================
+// Alarme visual
 
 // Limite absoluto de temperatura: 37,8 C, em decimos de grau.
 const int LIMITE_ALARME_ALTO = 378;
@@ -136,23 +113,17 @@ bool alarmeTemperaturaAlta = false;
 
 unsigned long inicioTemperaturaAlta = 0;
 
-// =========================================
-// TEMPORIZACAO GERAL
-// =========================================
+// Temporizacao geral
 
 unsigned long ultimaLeitura = 0;
 unsigned long ultimaTela = 0;
 
-// =========================================
-// MEMORIA INTERNA
-// =========================================
+// Memoria interna
 
 Preferences memoria;
 bool memoriaOK = false;
 
-// =========================================
-// ESTRUTURA DOS BOTOES
-// =========================================
+// Estrutura dos botoes
 
 struct Botao {
   int pino;
@@ -171,12 +142,7 @@ Botao diminuir = {
 
 bool pressionado(Botao &b);
 
-// =========================================
-// DEBOUNCE DOS BOTOES
-// =========================================
-
 bool pressionado(Botao &b) {
-
   bool leitura = digitalRead(b.pino);
 
   if (leitura != b.anterior) {
@@ -185,9 +151,7 @@ bool pressionado(Botao &b) {
   }
 
   if (millis() - b.instante >= 40) {
-
     if (leitura != b.estavel) {
-
       b.estavel = leitura;
 
       if (b.estavel == LOW) {
@@ -199,14 +163,8 @@ bool pressionado(Botao &b) {
   return false;
 }
 
-// =========================================
-// SALVAR TEMPERATURA
-// =========================================
-
 void salvarTemperatura() {
-
   if (setpoint != setpointSalvo) {
-
     // Aplica a temperatura confirmada, mesmo se a NVS falhar.
     setpointSalvo = setpoint;
 
@@ -220,12 +178,7 @@ void salvarTemperatura() {
   Serial.println(setpointSalvo / 10.0, 1);
 }
 
-// =========================================
-// DESLIGAR OVOSCOPIA
-// =========================================
-
 void desligarOvoscopia() {
-
   ovoscopiaLigada = false;
 
   gpio_set_level((gpio_num_t)RELE_OVOSCOPIA,
@@ -235,14 +188,8 @@ void desligarOvoscopia() {
   Serial.println("OVOSCOPIA: OFF");
 }
 
-// =========================================
-// ALTERNAR OVOSCOPIA
-// =========================================
-
 void alternarOvoscopia() {
-
   if (!sensorOK) {
-
     Serial.println(
       "OVOSCOPIA BLOQUEADA: FALHA NTC"
     );
@@ -251,11 +198,8 @@ void alternarOvoscopia() {
   }
 
   if (ovoscopiaLigada) {
-
     desligarOvoscopia();
-
   } else {
-
     ovoscopiaLigada = true;
 
     inicioOvoscopia = millis();
@@ -269,46 +213,31 @@ void alternarOvoscopia() {
   }
 }
 
-// =========================================
-// CONTROLE DO BOTAO B4
-// =========================================
-
 void controlarBotaoB4() {
-
   unsigned long agora = millis();
 
   bool leitura = digitalRead(BOTAO_OK);
 
   if (leitura != b4Anterior) {
-
     instanteB4 = agora;
 
     b4Anterior = leitura;
   }
 
   if (agora - instanteB4 >= 40) {
-
     if (leitura != b4Estavel) {
-
       b4Estavel = leitura;
 
       if (b4Estavel == LOW) {
-
         inicioB4 = agora;
 
         b4AcaoLonga = false;
-
       } else {
-
         if (!b4AcaoLonga) {
-
           if (agora - inicioB4 <
               TEMPO_BOTAO_LONGO) {
-
             salvarTemperatura();
-
           } else {
-
             alternarOvoscopia();
           }
         }
@@ -319,10 +248,8 @@ void controlarBotaoB4() {
   if (b4Estavel == LOW &&
       leitura == LOW &&
       !b4AcaoLonga) {
-
     if (agora - inicioB4 >=
         TEMPO_BOTAO_LONGO) {
-
       b4AcaoLonga = true;
 
       alternarOvoscopia();
@@ -330,21 +257,14 @@ void controlarBotaoB4() {
   }
 }
 
-// =========================================
-// LEITURA DOS BOTOES
-// =========================================
-
 void lerBotoes() {
-
   if (pressionado(aumentar)) {
-
     if (setpoint < TEMP_MAX) {
       setpoint++;
     }
   }
 
   if (pressionado(diminuir)) {
-
     if (setpoint > TEMP_MIN) {
       setpoint--;
     }
@@ -353,17 +273,11 @@ void lerBotoes() {
   controlarBotaoB4();
 }
 
-// =========================================
-// LEITURA DO NTC
-// =========================================
-
 void lerNTC() {
-
   float soma = 0;
 
   // Media de 32 medicoes
   for (int i = 0; i < 32; i++) {
-
     soma += analogReadMilliVolts(PIN_NTC);
   }
 
@@ -371,7 +285,6 @@ void lerNTC() {
 
   // Verificacao de falha
   if (tensao <= 0.05 || tensao >= 3.0) {
-
     sensorOK = false;
 
     Serial.println("ERRO: verificar NTC");
@@ -385,7 +298,6 @@ void lerNTC() {
 
   if (!isfinite(resistencia) ||
       resistencia <= 0) {
-
     sensorOK = false;
 
     Serial.println("ERRO: resistencia invalida");
@@ -407,22 +319,15 @@ void lerNTC() {
   sensorOK = isfinite(temperatura);
 
   if (temperatura < 0 || temperatura > 80) {
-
     sensorOK = false;
   }
 
   if (sensorOK) {
-
     tempAtual = round(temperatura * 10.0);
   }
 }
 
-// =========================================
-// ATUALIZACAO DOS RELES
-// =========================================
-
 void atualizarSaidas() {
-
   // Cooler independente do aquecimento
   gpio_set_level((gpio_num_t)RELE_COOLER,
     cooler ? RELE_LIGADO : RELE_DESLIGADO
@@ -434,13 +339,7 @@ void atualizarSaidas() {
   );
 }
 
-// =========================================
-// CONTROLE DE TEMPERATURA
-// LOGICA - VERSAO 5.0
-// =========================================
-
 void controlarTemperatura() {
-
   int desejada = setpointSalvo;
 
   // Circulacao continua do ar
@@ -448,7 +347,6 @@ void controlarTemperatura() {
 
   // Em caso de falha, desliga o aquecimento
   if (!sensorOK) {
-
     aquecimento = false;
 
     atualizarSaidas();
@@ -458,28 +356,20 @@ void controlarTemperatura() {
 
   // Liga o aquecimento abaixo do limite
   if (tempAtual <= desejada - HISTERESE) {
-
     aquecimento = true;
   }
 
   // Desliga ao atingir a temperatura desejada
   else if (tempAtual >= desejada) {
-
     aquecimento = false;
   }
 
-  // Dentro da faixa de histerese,
-  // mantem o estado anterior
+  // Mantém o estado anterior dentro da histerese.
 
   atualizarSaidas();
 }
 
-// =========================================
-// ROLAGEM AUTOMATICA
-// =========================================
-
 void controlarRolagem() {
-
   unsigned long agora = millis();
 
   // Bloqueio da rolagem ajustavel (por exemplo, apos o dia 18).
@@ -492,9 +382,7 @@ void controlarRolagem() {
 
   // Interrompe a rolagem se o NTC falhar
   if (!sensorOK) {
-
     if (motorLigado) {
-
       Serial.println(
         "ROLAGEM INTERROMPIDA: FALHA NTC"
       );
@@ -512,10 +400,8 @@ void controlarRolagem() {
   }
 
   if (!motorLigado) {
-
     if (agora - ultimaRolagem >=
         INTERVALO_ROLAGEM) {
-
       motorLigado = true;
 
       inicioMotor = agora;
@@ -527,12 +413,9 @@ void controlarRolagem() {
       Serial.println("INICIANDO ROLAGEM");
       Serial.println("MOTOR: ON");
     }
-
   } else {
-
     if (agora - inicioMotor >=
         TEMPO_ROLAGEM) {
-
       motorLigado = false;
 
       gpio_set_level((gpio_num_t)RELE_MOTOR,
@@ -547,16 +430,9 @@ void controlarRolagem() {
   }
 }
 
-// =========================================
-// TEMPORIZACAO DA OVOSCOPIA
-// =========================================
-
 void controlarOvoscopia() {
-
   if (!sensorOK) {
-
     if (ovoscopiaLigada) {
-
       desligarOvoscopia();
     }
 
@@ -564,10 +440,8 @@ void controlarOvoscopia() {
   }
 
   if (ovoscopiaLigada) {
-
     if (millis() - inicioOvoscopia >=
         TEMPO_OVOSCOPIA) {
-
       Serial.println(
         "TEMPO LIMITE DA OVOSCOPIA ATINGIDO"
       );
@@ -577,14 +451,8 @@ void controlarOvoscopia() {
   }
 }
 
-// =========================================
-// TEMPO RESTANTE DA OVOSCOPIA
-// =========================================
-
 unsigned long tempoRestanteOvoscopia() {
-
   if (!ovoscopiaLigada) {
-
     return 0;
   }
 
@@ -592,7 +460,6 @@ unsigned long tempoRestanteOvoscopia() {
     millis() - inicioOvoscopia;
 
   if (decorrido >= TEMPO_OVOSCOPIA) {
-
     return 0;
   }
 
@@ -601,29 +468,20 @@ unsigned long tempoRestanteOvoscopia() {
   ) / 1000UL;
 }
 
-// =========================================
-// ALARME VISUAL DE TEMPERATURA ALTA
-// =========================================
-
 void controlarAlarmeVisual() {
-
   unsigned long agora = millis();
 
   bool estadoAnterior =
     alarmeTemperaturaAlta;
 
   if (!sensorOK) {
-
     temperaturaAltaDetectada = false;
 
     alarmeTemperaturaAlta = false;
-
   } else if (
     tempAtual >= LIMITE_ALARME_ALTO
   ) {
-
     if (!temperaturaAltaDetectada) {
-
       temperaturaAltaDetectada = true;
 
       inicioTemperaturaAlta = agora;
@@ -631,40 +489,27 @@ void controlarAlarmeVisual() {
 
     if (agora - inicioTemperaturaAlta >=
         TEMPO_ALARME_ALTO) {
-
       alarmeTemperaturaAlta = true;
     }
-
   } else {
-
     temperaturaAltaDetectada = false;
 
     alarmeTemperaturaAlta = false;
   }
 
   if (estadoAnterior != alarmeTemperaturaAlta) {
-
     if (alarmeTemperaturaAlta) {
-
       Serial.println(
         "ALARME: TEMPERATURA ALTA"
       );
-
     } else {
-
       Serial.println("ALARME DESATIVADO");
     }
   }
 }
 
-// =========================================
-// MONITOR SERIAL
-// =========================================
-
 void mostrarSerial() {
-
   if (!sensorOK) {
-
     Serial.print("FALHA NTC");
 
     Serial.print(" | Lampadas: OFF");
@@ -674,9 +519,7 @@ void mostrarSerial() {
     Serial.print(" | Motor: OFF");
 
     Serial.print(" | Ovoscopia: OFF");
-
   } else {
-
     Serial.print("Atual: ");
 
     Serial.print(tempAtual / 10.0, 1);
@@ -704,7 +547,6 @@ void mostrarSerial() {
     );
 
     if (ovoscopiaLigada) {
-
       Serial.print(" (");
 
       Serial.print(
@@ -725,15 +567,10 @@ void mostrarSerial() {
   Serial.print(" | Alarme: ");
 
   if (!sensorOK) {
-
     Serial.print("FALHA NTC");
-
   } else if (alarmeTemperaturaAlta) {
-
     Serial.print("TEMP ALTA");
-
   } else {
-
     Serial.print("OFF");
   }
 
@@ -763,14 +600,8 @@ void mostrarSerial() {
   );
 }
 
-// =========================================
-// DISPLAY OLED
-// =========================================
-
 void atualizarDisplay() {
-
   if (!oledOK) {
-
     return;
   }
 
@@ -792,7 +623,6 @@ void atualizarDisplay() {
 
   // Tela de falha do sensor
   if (!sensorOK) {
-
     display.setCursor(10, 17);
 
     display.print("FALHA NO SENSOR");
@@ -858,15 +688,10 @@ void atualizarDisplay() {
   );
 
   if (alarmeTemperaturaAlta) {
-
     display.print("TEMP ALTA");
-
   } else if (setpoint != setpointSalvo) {
-
     display.print("B4: SALVAR");
-
   } else if (ovoscopiaLigada) {
-
     display.print("REST:");
 
     display.print(
@@ -874,38 +699,22 @@ void atualizarDisplay() {
     );
 
     display.print("s");
-
   } else if (motorLigado) {
-
     display.print("ROLAGEM");
-
   } else if (aquecimento) {
-
     display.print("AQUECENDO");
-
   } else if (tempAtual >
              setpointSalvo + HISTERESE) {
-
     display.print("CIRCULANDO");
-
   } else {
-
     display.print("ESTAVEL");
   }
 
   display.display();
 }
 
-// =========================================
-// CONFIGURACAO INICIAL
-// =========================================
-
 void setup() {
-
-  // Inicializacao nativa dos GPIOs: carrega HIGH no latch antes
-  // de habilitar a saida. Nao depende de digitalWrite antes de pinMode.
-  // A seguranca desde o reset depende tambem da interface eletrica
-  // externa e de um estado desativado garantido por hardware.
+  // Define HIGH antes de habilitar a saída; o estado OFF no reset exige proteção por hardware.
   const int pinosReles[] = {
     RELE_AQUECIMENTO, RELE_COOLER, RELE_MOTOR, RELE_OVOSCOPIA
   };
@@ -997,8 +806,7 @@ void setup() {
   memoriaOK = memoria.begin("chocadeira", false);
   if (!memoriaOK) Serial.println("AVISO: memoria indisponivel");
 
-  // Nova chave: garante 37,5 C na primeira execucao da V5,
-  // sem reutilizar o setpoint antigo de 37,0 C.
+  // Chave V5 separada para evitar recuperar o setpoint de versões anteriores.
   int recuperada = memoriaOK ?
     memoria.getInt("temp_v5", TEMP_PADRAO) : TEMP_PADRAO;
   setpoint = (recuperada >= TEMP_MIN && recuperada <= TEMP_MAX)
@@ -1021,17 +829,11 @@ void setup() {
   Serial.println("CIRCULACAO DE AR: ON");
 }
 
-// =========================================
-// PROGRAMA PRINCIPAL
-// =========================================
-
 void loop() {
-
   bool novaLeitura = false;
 
   // Leitura do sensor a cada 500 ms
   if (millis() - ultimaLeitura >= 500) {
-
     ultimaLeitura = millis();
 
     lerNTC();
@@ -1052,13 +854,11 @@ void loop() {
 
   // Monitor Serial
   if (novaLeitura) {
-
     mostrarSerial();
   }
 
   // Atualizacao do display
   if (millis() - ultimaTela >= 150) {
-
     ultimaTela = millis();
 
     atualizarDisplay();
