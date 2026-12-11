@@ -1,0 +1,23 @@
+# IDE e compilação
+.vscode/
+.idea/
+.pio/
+build/
+*.bin
+*.elf
+*.map
+*.hex
+
+# Configurações locais e credenciais
+.env
+.env.*
+!.env.example
+secrets.h
+arduino_secrets.h
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
