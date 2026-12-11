@@ -4,9 +4,9 @@
 <p align="center">Projeto acadêmico de Instrumentação — UFERSA, 2026</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ESP32-000000?style=flat-square\&amp;logo=espressif\&amp;logoColor=white" alt="ESP32"/>
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square\&amp;logo=cplusplus\&amp;logoColor=white" alt="C++"/>
-  <img src="https://img.shields.io/badge/Arduino-00979D?style=flat-square\&amp;logo=arduino\&amp;logoColor=white" alt="Arduino"/>
+  <img src="https://img.shields.io/badge/ESP32-000000?style=flat-square&amp;logo=espressif&amp;logoColor=white" alt="ESP32"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++"/>
+  <img src="https://img.shields.io/badge/Arduino-00979D?style=flat-square&amp;logo=arduino&amp;logoColor=white" alt="Arduino"/>
   <img src="https://img.shields.io/badge/Firmware-V5.0-7952A3?style=flat-square" alt="Firmware V5.0"/>
 </p>
 
@@ -16,18 +16,18 @@ Sistema embarcado para monitoramento térmico e automação de uma chocadeira, d
 
 A equipe atuou na **instrumentação, programação embarcada, integração eletromecânica e testes**, aproveitando o gabinete de madeira e a bandeja de roletes já existentes.
 
-|Funcionalidade|Implementação|
-|-|-|
-|Controle térmico|Sensor NTC, aquisição analógica e controle ON/OFF|
-|Rolagem automatizada|Acionamento temporizado de motor síncrono|
-|Circulação de ar|Ventilação contínua|
-|Ovoscopia|Comando local e desligamento temporizado|
-|Interface|OLED, botões e armazenamento da referência|
+| Funcionalidade | Implementação |
+| --- | --- |
+| Controle térmico | Sensor NTC, aquisição analógica e controle ON/OFF |
+| Rolagem automatizada | Acionamento temporizado de motor síncrono |
+| Circulação de ar | Ventilação contínua |
+| Ovoscopia | Comando local e desligamento temporizado |
+| Interface | OLED, botões e armazenamento da referência |
 
 ## Arquitetura do sistema
 
 <p align="center">
-  <img src="assets/arquitetura\_sistema.png" width="900" alt="Diagrama funcional das entradas, ESP32, interface e atuadores"/>
+  <img src="assets/arquitetura_sistema.png" width="900" alt="Diagrama funcional das entradas, ESP32, interface e atuadores"/>
 </p>
 <p align="center"><sub>Arquitetura funcional do sistema; não representa ligações elétricas de potência.</sub></p>
 
@@ -36,11 +36,11 @@ O ESP32 recebe o sinal do sensor NTC e os comandos dos botões, processa a tempe
 ## Protótipo
 
 <p align="center">
-  <img src="assets/galeria\_prototipo.png" width="900" alt="Registros do protótipo: vista interna da chocadeira, interface ESP32 com OLED e mecanismo de rolagem."/>
+  <img src="assets/galeria_prototipo.png" width="900" alt="Registros do protótipo: vista interna da chocadeira, interface ESP32 com OLED e mecanismo de rolagem."/>
 </p>
 
 <p align="center">
-  <img src="assets/simulacao\_mecanismo\_rolagem\_revisada.gif" width="900" alt="Animação 3D do mecanismo de rolagem"/>
+  <img src="assets/simulacao_mecanismo_rolagem_revisada.gif" width="900" alt="Animação 3D do mecanismo de rolagem"/>
 </p>
 <p align="center"><sub>Animação ilustrativa baseada na montagem e no movimento observado (sem escala).</sub></p>
 
@@ -54,29 +54,29 @@ A temperatura é estimada pela equação de Steinhart–Hart, a partir da resist
 
 O controle opera em malha fechada, por histerese: com a referência inicial de 37,5 °C, o aquecimento liga a 37,3 °C ou abaixo e desliga a 37,5 °C ou acima. Entre esses limites, mantém-se o estado anterior.
 
-|Parâmetro|Valor no firmware V5.0|
-|-|-:|
-|Referência inicial|37,5 °C|
-|Histerese|0,2 °C|
-|Intervalo com motor desligado|60 s|
-|Tempo de acionamento do motor|12 s|
-|Tempo máximo da ovoscopia|60 s|
+| Parâmetro | Valor no firmware V5.0 |
+| --- | ---: |
+| Referência inicial | 37,5 °C |
+| Histerese | 0,2 °C |
+| Intervalo com motor desligado | 60 s |
+| Tempo de acionamento do motor | 12 s |
+| Tempo máximo da ovoscopia | 60 s |
 
 Os tempos de rolagem foram configurados para a demonstração acadêmica, não para um ciclo completo de incubação.
 
 ### Hardware e firmware
 
-|Componente|Aplicação|
-|-|-|
-|ESP32 DevKit V1|Processamento e controle|
-|NTC de 10 kΩ e divisor resistivo|Medição de temperatura|
-|OLED SSD1306 (128 × 64, I²C)|Interface de monitoramento|
-|Botões|Ajuste e confirmação da referência|
-|Módulo de relés SONGLE (8 canais, 4 usados)|Acionamento das cargas|
-|Duas lâmpadas de 42 W / 220 V|Aquecimento|
-|Cooler nominal de 12 V|Circulação de ar, testado a 5 V|
-|Motor síncrono de micro-ondas / 220 V|Rolagem automatizada|
-|Lâmpada de ovoscopia|Observação dos ovos|
+| Componente | Aplicação |
+| --- | --- |
+| ESP32 DevKit V1 | Processamento e controle |
+| NTC de 10 kΩ e divisor resistivo | Medição de temperatura |
+| OLED SSD1306 (128 × 64, I²C) | Interface de monitoramento |
+| Botões | Ajuste e confirmação da referência |
+| Módulo de relés SONGLE (8 canais, 4 usados) | Acionamento das cargas |
+| Duas lâmpadas de 42 W / 220 V | Aquecimento |
+| Cooler nominal de 12 V | Circulação de ar, testado a 5 V |
+| Motor síncrono de micro-ondas / 220 V | Rolagem automatizada |
+| Lâmpada de ovoscopia | Observação dos ovos |
 
 O firmware foi desenvolvido em C++ no Arduino IDE, utilizando Wire, Adafruit GFX, Adafruit SSD1306 e Preferences. Implementa temporização não bloqueante com `millis()`, armazenamento da referência em NVS, ovoscopia temporizada, alarme visual e tratamento de falhas do sensor.
 
@@ -86,25 +86,25 @@ O firmware foi desenvolvido em C++ no Arduino IDE, utilizando Wire, Adafruit GFX
 
 O OLED exibe a temperatura estimada, a referência selecionada e os estados do aquecimento (L), ventilação (F), motor (M) e ovoscopia (OVO).
 
-|Botão|GPIO|Função|
-|:-:|:-:|-|
-|B2|4|Aumentar a referência em 0,1 °C|
-|B3|16|Diminuir a referência em 0,1 °C|
-|B4|17|Toque curto: confirmar e armazenar o ajuste, se disponível|
-|B4|17|Toque de 2 s: alternar a ovoscopia|
+| Botão | GPIO | Função |
+| :---: | :---: | --- |
+| B2 | 4 | Aumentar a referência em 0,1 °C |
+| B3 | 16 | Diminuir a referência em 0,1 °C |
+| B4 | 17 | Toque curto: confirmar e armazenar o ajuste, se disponível |
+| B4 | 17 | Toque de 2 s: alternar a ovoscopia |
 
 A referência é ajustável entre 37,4 e 37,7 °C. O firmware adota debounce de 40 ms e entradas com pull-up interno.
 
 ### Integração elétrica e pinagem
 
-|GPIO|Periférico|
-|:-:|-|
-|34|NTC — entrada analógica|
-|21 / 22|OLED — SDA / SCL|
-|25|IN1 — aquecimento|
-|27|IN2 — circulação de ar|
-|33|IN3 — motor de rolagem|
-|23|IN4 — ovoscopia|
+| GPIO | Periférico |
+| :---: | --- |
+| 34 | NTC — entrada analógica |
+| 21 / 22 | OLED — SDA / SCL |
+| 25 | IN1 — aquecimento |
+| 27 | IN2 — circulação de ar |
+| 33 | IN3 — motor de rolagem |
+| 23 | IN4 — ovoscopia |
 
 Os relés são comandados em nível baixo (LOW). Em caso de falha detectada no NTC, o firmware comanda o desligamento do aquecimento, motor e ovoscopia, mantendo a ventilação ligada. A pinagem acima corresponde ao firmware V5.0 e não constitui um esquema de potência.
 
@@ -114,85 +114,44 @@ Nos registros do protótipo, a alimentação das bobinas dos relés era separada
 
 Os testes funcionais realizados durante o desenvolvimento acadêmico verificaram os seguintes subsistemas:
 
-|Subsistema|Resultado registrado|
-|-|-|
-|Sensor NTC|Redução da resistência com o aquecimento, observada com multímetro|
-|Interface local|Display OLED e botões testados|
-|Relés|Quatro canais acionados e verificados por continuidade COM–NO|
-|Aquecimento e ventilação|Lâmpadas acionadas e cooler operando a 5 V durante os testes|
-|Rolagem e ovoscopia|Funcionamento dos atuadores relatado pela equipe|
+| Subsistema | Resultado registrado |
+| --- | --- |
+| Sensor NTC | Redução da resistência com o aquecimento, observada com multímetro |
+| Interface local | Display OLED e botões testados |
+| Relés | Quatro canais acionados e verificados por continuidade COM–NO |
+| Aquecimento e ventilação | Lâmpadas acionadas e cooler operando a 5 V durante os testes |
+| Rolagem e ovoscopia | Funcionamento dos atuadores relatado pela equipe |
 
+### Estudo experimental e calibração do NTC
 
-
-\### Estudo experimental e calibração do NTC
-
-
-
-Antes do desenvolvimento da chocadeira, foi realizado um estudo
-
-experimental do termistor NTC de 10 kΩ, envolvendo sua caracterização
-
-e calibração, a análise da relação entre resistência e temperatura
-
-e o ajuste do modelo matemático de conversão.
-
-
+Antes do desenvolvimento da chocadeira, foi realizado um estudo experimental do termistor NTC de 10 kΩ, envolvendo sua caracterização e calibração, a análise da relação entre resistência e temperatura e o ajuste do modelo matemático de conversão.
 
 | Parâmetro | Resultado |
-
 | --- | ---: |
-
 | Faixa de calibração | 0,6 a 51 °C |
-
 | Patamares de temperatura | 15 |
-
 | Número de leituras | 50 |
-
 | Erro RMS de ajuste | 0,18 °C |
-
 | Erro máximo | 0,59 °C |
 
+*Os resultados correspondem à calibração experimental do sensor, não à precisão térmica da chocadeira.*
 
+**Limitações:** a validação foi restrita aos testes funcionais do protótipo, sem avaliação de um ciclo completo de incubação, uniformidade térmica, umidade ou taxa de eclosão. A revisão posterior do firmware não incluiu nova compilação ou ensaios físicos.
 
-\*Os resultados correspondem à calibração experimental do sensor,
-
-não à precisão térmica da chocadeira.\*
-
-
-
-\*\*Limitações:\*\* a validação foi restrita aos testes funcionais do
-
-protótipo, sem avaliação de um ciclo completo de incubação,
-
-uniformidade térmica, umidade ou taxa de eclosão. A revisão posterior
-
-do firmware não incluiu nova compilação ou ensaios físicos.
-
-
-
-> \*\*Segurança:\*\* protótipo acadêmico com cargas de 220 V, sem proteção
-
-> térmica independente ou fusível/disjuntor dedicado e sem validação
-
-> para operação autônoma.
-
-
-
-
+> **Segurança:** protótipo acadêmico com cargas de 220 V, sem proteção térmica independente ou fusível/disjuntor dedicado e sem validação para operação autônoma. O tratamento de falhas do firmware não substitui proteções independentes de hardware.
 
 ## Autoria
 
 Projeto desenvolvido em grupo na Universidade Federal Rural do Semi-Árido (UFERSA), Campus Pau dos Ferros, na disciplina de Instrumentação.
 
-* [Stheffany da Câmara Guilhermino](https://github.com/cstherg)
-* [Pablo Geraldo Linhares do Nascimento Leite](https://github.com/pablonascimento1)
-* [Carlos Henrique de Queiroz](https://github.com/CarlossQueiroz)
+- [Stheffany da Câmara Guilhermino](https://github.com/cstherg)
+- [Pablo Geraldo Linhares do Nascimento Leite](https://github.com/pablonascimento1)
+- [Carlos Henrique de Queiroz](https://github.com/CarlossQueiroz)
 
 **Docente:** Prof. Dr. Francisco Carlos Gurgel da Silva Segundo.
 
 **Referências:** Steinhart, J. S.; Hart, S. R. *Calibration curves for thermistors* (1968); [ChocadeiraF1800](https://github.com/JV-ANUBIS/ChocadeiraF1800), referência mecânica consultada.
 
-\---
+---
 
 <p align="center"><sub>UFERSA · Instrumentação · 2026</sub></p>
-
