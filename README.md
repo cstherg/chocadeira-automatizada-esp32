@@ -94,6 +94,8 @@ Os tempos de rolagem foram configurados para a demonstração acadêmica, não p
 
 O firmware foi desenvolvido em C++ no Arduino IDE, utilizando Wire, Adafruit GFX, Adafruit SSD1306 e Preferences. Implementa temporização não bloqueante com `millis()`, armazenamento da referência em NVS, ovoscopia temporizada, alarme visual e tratamento de falhas do sensor.
 
+[Consultar o código-fonte do firmware V5.0](firmware/Chocadeira_ESP32/Chocadeira_ESP32.ino).
+
 ### Interface local — OLED e botões
 
 O OLED exibe a temperatura estimada, a referência selecionada e os estados do aquecimento (L), ventilação (F), motor (M) e ovoscopia (OVO).
@@ -120,26 +122,25 @@ A referência é ajustável entre 37,4 e 37,7 °C. O firmware adota debounce de 
 
 Os relés são comandados em nível baixo (LOW). Em caso de falha detectada no NTC, o firmware comanda o desligamento do aquecimento, motor e ovoscopia, mantendo a ventilação ligada. A pinagem acima corresponde ao firmware V5.0 e não constitui um esquema de potência.
 
-Detalhes sobre instrumentação, alimentação e pinagem: [hardware/componentes_e_pinagem.md](hardware/componentes_e_pinagem.md).
+Nos registros do protótipo, a alimentação das bobinas dos relés era separada da alimentação lógica, com referência GND comum. A documentação descreve os sinais de controle, não as conexões de potência.
 
 ## Resultados e limitações
 
-Durante o desenvolvimento, foram verificadas a resposta do NTC ao aquecimento, a interface local, o acionamento de quatro canais de relés e o funcionamento dos atuadores.
+Os testes funcionais realizados durante o desenvolvimento acadêmico verificaram os seguintes subsistemas:
 
-A caracterização anterior do termistor apresentou erro RMS de ajuste de 0,18 °C e erro máximo de 0,59 °C, no intervalo de 0,6 a 51 °C. Esses dados referem-se à caracterização do sensor, não à exatidão térmica da chocadeira montada.
-
-O protótipo não teve validação de um ciclo completo de incubação, uniformidade térmica, monitoramento de umidade ou avaliação de eclosão. Consulte [os registros de testes](testes/resultados.md).
-
-> **Segurança:** protótipo acadêmico com cargas de 220 V, sem validação elétrica ou térmica para operação autônoma. Rotinas de falha do firmware não substituem proteções independentes de hardware.
-
-## Estrutura do repositório
-
-| Diretório | Conteúdo |
+| Subsistema | Resultado registrado |
 | --- | --- |
-| [firmware/](firmware/Chocadeira_ESP32/Chocadeira_ESP32.ino) | Código-fonte do firmware V5.0 |
-| [hardware/](hardware/componentes_e_pinagem.md) | Componentes, instrumentação e pinagem |
-| [testes/](testes/resultados.md) | Registros de funcionamento e limitações |
-| [assets/](assets/) | Fotografias, diagramas e simulação cinemática |
+| Sensor NTC | Redução da resistência com o aquecimento, observada com multímetro |
+| Interface local | Display OLED e botões testados |
+| Relés | Quatro canais acionados e verificados por continuidade COM–NO |
+| Aquecimento e ventilação | Lâmpadas acionadas e cooler operando a 5 V durante os testes |
+| Rolagem e ovoscopia | Funcionamento dos atuadores relatado pela equipe |
+
+A caracterização experimental anterior do NTC, entre 0,6 e 51 °C, apresentou erro RMS de ajuste de 0,18 °C e erro máximo de 0,59 °C (15 patamares e 50 leituras, conforme registro acadêmico). Esses resultados caracterizam o sensor, não a precisão térmica da chocadeira.
+
+**Limitações:** não houve validação do ciclo completo de incubação, da uniformidade térmica, da umidade ou da taxa de eclosão. Não foram disponibilizadas séries de temperatura, medições de consumo ou ensaios de falha da montagem final. O firmware foi revisado documentalmente, sem nova compilação ou ensaios físicos.
+
+> **Segurança:** na montagem apresentada, os registros indicam ausência de proteção térmica independente e de fusível/disjuntor dedicado. O protótipo acadêmico com cargas de 220 V não foi validado para operação autônoma. O tratamento de falhas do firmware não substitui proteções independentes de hardware.
 
 ## Autoria
 
