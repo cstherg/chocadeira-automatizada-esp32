@@ -27,7 +27,7 @@ A equipe atuou na **instrumentação, programação embarcada, integração elet
 ## Arquitetura do sistema
 
 <p align="center">
-  <img src="assets/arquitetura_sistema.png" width="900" alt="Diagrama funcional das entradas, ESP32, interface e atuadores"/>
+  <img src="assets/arquitetura_sistema.png" width="760" alt="Diagrama funcional das entradas, ESP32, interface e atuadores"/>
 </p>
 <p align="center"><sub>Arquitetura funcional do sistema; não representa ligações elétricas de potência.</sub></p>
 
@@ -36,11 +36,11 @@ O ESP32 recebe o sinal do sensor NTC e os comandos dos botões, processa a tempe
 ## Protótipo
 
 <p align="center">
-  <img src="assets/galeria_prototipo.png" width="900" alt="Registros do protótipo: vista interna da chocadeira, interface ESP32 com OLED e mecanismo de rolagem."/>
+  <img src="assets/galeria_prototipo.png" width="760" alt="Registros do protótipo: vista interna da chocadeira, interface ESP32 com OLED e mecanismo de rolagem."/>
 </p>
 
 <p align="center">
-  <img src="assets/simulacao_mecanismo_rolagem_revisada.gif" width="900" alt="Animação 3D do mecanismo de rolagem"/>
+  <img src="assets/simulacao_mecanismo_rolagem_revisada.gif" width="760" alt="Animação 3D do mecanismo de rolagem"/>
 </p>
 <p align="center"><sub>Animação ilustrativa baseada na montagem e no movimento observado (sem escala).</sub></p>
 
@@ -124,7 +124,7 @@ Os testes funcionais realizados durante o desenvolvimento acadêmico verificaram
 
 ### Estudo experimental e calibração do NTC
 
-Antes do desenvolvimento da chocadeira, foi realizado um estudo experimental do termistor NTC de 10 kΩ, envolvendo sua caracterização e calibração, a análise da relação entre resistência e temperatura e o ajuste do modelo matemático de conversão.
+Previamente ao desenvolvimento da chocadeira, foi realizado um estudo do termistor NTC de 10 kΩ, contemplando a caracterização experimental do sensor, sua calibração e o ajuste do modelo matemático que relaciona resistência e temperatura.
 
 | Parâmetro | Resultado |
 | --- | ---: |
@@ -134,9 +134,11 @@ Antes do desenvolvimento da chocadeira, foi realizado um estudo experimental do 
 | Erro RMS de ajuste | 0,18 °C |
 | Erro máximo | 0,59 °C |
 
-*Os resultados correspondem à calibração experimental do sensor, não à precisão térmica da chocadeira.*
+*Os resultados referem-se à caracterização e à calibração do NTC, não à precisão térmica do sistema completo.*
 
-**Limitações:** a validação foi restrita aos testes funcionais do protótipo, sem avaliação de um ciclo completo de incubação, uniformidade térmica, umidade ou taxa de eclosão. A revisão posterior do firmware não incluiu nova compilação ou ensaios físicos.
+**Limitações:** o protótipo foi submetido a testes funcionais, sem validação de um ciclo completo de incubação, da uniformidade térmica ou da taxa de eclosão. O sistema não contempla o monitoramento da umidade.
+
+*Nota: a revisão posterior do firmware foi exclusivamente documental.*
 
 > **Segurança:** protótipo acadêmico com cargas de 220 V, sem proteção térmica independente ou fusível/disjuntor dedicado e sem validação para operação autônoma. O tratamento de falhas do firmware não substitui proteções independentes de hardware.
 
