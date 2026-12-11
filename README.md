@@ -35,32 +35,28 @@ O ESP32 recebe o sinal do sensor NTC e os comandos dos botões, processa a tempe
 
 ## Protótipo
 
-<p align="center">
-  <img src="assets/chocadeira_interior.jpg" width="850" alt="Chocadeira aberta, com lâmpadas de aquecimento e bandeja de roletes"/>
-</p>
-<p align="center"><sub>Protótipo integrado durante os testes de funcionamento.</sub></p>
-
 <table align="center">
   <tr>
-    <th>Interface de controle</th>
-    <th>Acionamento eletromecânico</th>
+    <th width="33%">Vista interna</th>
+    <th width="33%">Interface de controle</th>
+    <th width="33%">Mecanismo de rolagem</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="assets/interface_esp32_oled.jpg" width="270" alt="ESP32 e display OLED em operação"/></td>
-    <td align="center" valign="top"><img src="assets/mecanismo_rolagem.jpg" width="204" alt="Motor externo e mecanismo de rolagem"/></td>
+    <td align="center" valign="middle"><img src="assets/chocadeira_interior.jpg" width="270" height="179" alt="Chocadeira aberta com aquecimento e bandeja de roletes"/></td>
+    <td align="center" valign="middle"><img src="assets/interface_esp32_oled.jpg" width="174" height="220" alt="ESP32 e display OLED em operação"/></td>
+    <td align="center" valign="middle"><img src="assets/mecanismo_rolagem.jpg" width="143" height="239" alt="Motor externo e mecanismo de rolagem"/></td>
   </tr>
   <tr>
-    <td align="center"><sub>Monitoramento e ajuste de temperatura.</sub></td>
-    <td align="center"><sub>Motor síncrono integrado à haste e à bandeja.</sub></td>
+    <td align="center"><sub>Protótipo durante os testes.</sub></td>
+    <td align="center"><sub>Monitoramento e ajuste térmico.</sub></td>
+    <td align="center"><sub>Acionamento da bandeja.</sub></td>
   </tr>
 </table>
-
-### Simulação do mecanismo de rolagem
 
 <p align="center">
   <img src="assets/simulacao_mecanismo_rolagem_revisada.gif" width="900" alt="Animação 3D do mecanismo de rolagem"/>
 </p>
-<p align="center"><sub>Reconstrução cinemática ilustrativa, baseada na montagem e no movimento observado. Modelo sem escala.</sub></p>
+<p align="center"><sub>Animação ilustrativa baseada na montagem e no movimento observado (sem escala).</sub></p>
 
 A rotação do motor é convertida em deslocamento alternado por meio do pino, da chapa rasgada e da haste ligada à bandeja. A animação ilustra a alternância de sentido relatada pela equipe, com 12 s por sentido. O firmware apenas temporiza a energização do motor; não controla seu sentido de rotação.
 
