@@ -7,18 +7,18 @@
 <p align="center">Projeto acadêmico de Instrumentação — UFERSA, 2026</p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect\&amp;color=0:7952A3,100:C4A8E8\&amp;height=3" width="100%" alt="Divisor"/>
+  <img src="https://capsule-render.vercel.app/api?type=rect\\\&amp;color=0:7952A3,100:C4A8E8\\\&amp;height=3" width="100%" alt="Divisor"/>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ESP32-000000?style=flat-square\&amp;logo=espressif\&amp;logoColor=white" alt="ESP32"/>
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square\&amp;logo=cplusplus\&amp;logoColor=white" alt="C++"/>
-  <img src="https://img.shields.io/badge/Arduino-00979D?style=flat-square\&amp;logo=arduino\&amp;logoColor=white" alt="Arduino"/>
+  <img src="https://img.shields.io/badge/ESP32-000000?style=flat-square\\\&amp;logo=espressif\\\&amp;logoColor=white" alt="ESP32"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square\\\&amp;logo=cplusplus\\\&amp;logoColor=white" alt="C++"/>
+  <img src="https://img.shields.io/badge/Arduino-00979D?style=flat-square\\\&amp;logo=arduino\\\&amp;logoColor=white" alt="Arduino"/>
   <img src="https://img.shields.io/badge/Firmware-V5.0-7952A3?style=flat-square" alt="Firmware V5.0"/>
 </p>
 
 <p align="center">
-  <img src="./assets/chocadeira\_interior.jpg" width="720" alt="Protótipo da chocadeira com aquecimento e bandeja de roletes"/>
+  <img src="./assets/chocadeira\\\_interior.jpg" width="720" alt="Protótipo da chocadeira com aquecimento e bandeja de roletes"/>
 </p>
 
 ## Sobre o projeto
@@ -30,7 +30,7 @@ A equipe foi responsável pela **instrumentação, programação embarcada, inte
 ## Arquitetura do sistema
 
 <p align="center">
-  <img src="./assets/arquitetura\_sistema.svg" width="100%" alt="Diagrama funcional dos sensores, ESP32, interface e atuadores"/>
+  <img src="./assets/arquitetura\\\_sistema.svg" width="100%" alt="Diagrama funcional dos sensores, ESP32, interface e atuadores"/>
   <br><sub>Arquitetura funcional — não representa ligações elétricas de potência.</sub>
 </p>
 
@@ -80,8 +80,8 @@ Desenvolvido em C++ no Arduino IDE, com as bibliotecas Wire, Adafruit GFX, Adafr
     <th>Mecanismo de rolagem</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="./assets/interface\_esp32\_oled.jpg" width="270" alt="ESP32 e OLED em operação"/></td>
-    <td align="center" valign="top"><img src="./assets/mecanismo\_rolagem.jpg" width="204" alt="Motor integrado ao conjunto de roletes"/></td>
+    <td align="center" valign="top"><img src="./assets/interface\\\_esp32\\\_oled.jpg" width="270" alt="ESP32 e OLED em operação"/></td>
+    <td align="center" valign="top"><img src="./assets/mecanismo\\\_rolagem.jpg" width="204" alt="Motor integrado ao conjunto de roletes"/></td>
   </tr>
   <tr>
     <td align="center"><sub>Leitura de temperatura e estados de controle.</sub></td>
@@ -90,8 +90,28 @@ Desenvolvido em C++ no Arduino IDE, com as bibliotecas Wire, Adafruit GFX, Adafr
 </table>
 
 <p align="center">
-  <img src="./assets/chocadeira\_fechada.jpg" width="560" alt="Vista externa da chocadeira fechada"/>
+  <img src="./assets/chocadeira\\\_fechada.jpg" width="560" alt="Vista externa da chocadeira fechada"/>
   <br><sub>Vista externa do protótipo.</sub>
+</p>
+
+\### Simulação do mecanismo de rolagem
+
+
+
+<p align="center">
+
+&#x20; <img src="./assets/simulacao\_mecanismo\_rolagem\_revisada.gif"
+
+&#x20;      width="850" alt="Simulação 3D do mecanismo de rolagem"/>
+
+</p>
+
+
+
+<p align="center">
+
+&#x20; <sub>Representação cinemática do sistema de rolagem automatizada.</sub>
+
 </p>
 
 ## Resultados e limitações
@@ -102,7 +122,7 @@ Na caracterização anterior do termistor, o ajuste de Steinhart–Hart apresent
 
 O protótipo foi apresentado com temporização de rolagem acelerada, sem validação de um ciclo completo de incubação. Não houve monitoramento de umidade, confirmação de posição dos ovos ou avaliação de eclosão. O cooler nominal de 12 V operou a 5 V durante a prototipagem.
 
-> \*\*Segurança:\*\* protótipo acadêmico com cargas de 220 V, sem validação elétrica ou térmica para operação autônoma. A montagem apresentada não tinha proteção térmica independente nem fusível/disjuntor dedicado. As rotinas de falha do firmware não substituem proteções de hardware.
+> \\\*\\\*Segurança:\\\*\\\* protótipo acadêmico com cargas de 220 V, sem validação elétrica ou térmica para operação autônoma. A montagem apresentada não tinha proteção térmica independente nem fusível/disjuntor dedicado. As rotinas de falha do firmware não substituem proteções de hardware.
 
 ## Estrutura do repositório
 
