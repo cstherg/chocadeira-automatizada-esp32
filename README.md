@@ -35,23 +35,9 @@ O ESP32 recebe o sinal do sensor NTC e os comandos dos botões, processa a tempe
 
 ## Protótipo
 
-<table align="center">
-  <tr>
-    <th width="33%">Vista interna</th>
-    <th width="33%">Interface de controle</th>
-    <th width="33%">Mecanismo de rolagem</th>
-  </tr>
-  <tr>
-    <td align="center" valign="middle"><img src="assets/chocadeira_interior.jpg" width="270" height="179" alt="Chocadeira aberta com aquecimento e bandeja de roletes"/></td>
-    <td align="center" valign="middle"><img src="assets/interface_esp32_oled.jpg" width="174" height="220" alt="ESP32 e display OLED em operação"/></td>
-    <td align="center" valign="middle"><img src="assets/mecanismo_rolagem.jpg" width="143" height="239" alt="Motor externo e mecanismo de rolagem"/></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Protótipo durante os testes.</sub></td>
-    <td align="center"><sub>Monitoramento e ajuste térmico.</sub></td>
-    <td align="center"><sub>Acionamento da bandeja.</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/galeria_prototipo.png" width="900" alt="Registros do protótipo: vista interna da chocadeira, interface ESP32 com OLED e mecanismo de rolagem."/>
+</p>
 
 <p align="center">
   <img src="assets/simulacao_mecanismo_rolagem_revisada.gif" width="900" alt="Animação 3D do mecanismo de rolagem"/>
