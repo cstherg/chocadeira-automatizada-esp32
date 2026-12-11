@@ -4,9 +4,9 @@
 <p align="center">Projeto acadêmico de Instrumentação — UFERSA, 2026</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ESP32-000000?style=flat-square&amp;logo=espressif&amp;logoColor=white" alt="ESP32"/>
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++"/>
-  <img src="https://img.shields.io/badge/Arduino-00979D?style=flat-square&amp;logo=arduino&amp;logoColor=white" alt="Arduino"/>
+  <img src="https://img.shields.io/badge/ESP32-000000?style=flat-square\&amp;logo=espressif\&amp;logoColor=white" alt="ESP32"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square\&amp;logo=cplusplus\&amp;logoColor=white" alt="C++"/>
+  <img src="https://img.shields.io/badge/Arduino-00979D?style=flat-square\&amp;logo=arduino\&amp;logoColor=white" alt="Arduino"/>
   <img src="https://img.shields.io/badge/Firmware-V5.0-7952A3?style=flat-square" alt="Firmware V5.0"/>
 </p>
 
@@ -50,7 +50,7 @@ A equipe atuou na **instrumentação, programação embarcada, integração elet
 ## Arquitetura do sistema
 
 <p align="center">
-  <img src="assets/arquitetura_sistema.png" width="760" alt="Diagrama funcional das entradas, ESP32, interface e atuadores"/>
+  <img src="assets/arquitetura\_sistema.png" width="760" alt="Diagrama funcional das entradas, ESP32, interface e atuadores"/>
 </p>
 <p align="center"><sub>Arquitetura funcional do sistema; não representa ligações elétricas de potência.</sub></p>
 
@@ -59,11 +59,11 @@ O ESP32 recebe o sinal do sensor NTC e os comandos dos botões, processa a tempe
 ## Protótipo
 
 <p align="center">
-  <img src="assets/galeria_prototipo.png" width="760" alt="Registros do protótipo: vista interna da chocadeira, interface ESP32 com OLED e mecanismo de rolagem."/>
+  <img src="assets/galeria\_prototipo.png" width="760" alt="Registros do protótipo: vista interna da chocadeira, interface ESP32 com OLED e mecanismo de rolagem."/>
 </p>
 
 <p align="center">
-  <img src="assets/simulacao_mecanismo_rolagem_revisada.gif" width="760" alt="Animação 3D do mecanismo de rolagem"/>
+  <img src="assets/simulacao\_mecanismo\_rolagem\_revisada.gif" width="760" alt="Animação 3D do mecanismo de rolagem"/>
 </p>
 <p align="center"><sub>Animação ilustrativa baseada na montagem e no movimento observado (sem escala).</sub></p>
 
@@ -137,7 +137,7 @@ Os tempos de rolagem foram configurados para a demonstração acadêmica, não p
       <td>Ajuste e confirmação da referência</td>
     </tr>
     <tr>
-      <td>Módulo de relés SONGLE (8 canais, 4 usados)</td>
+      <td>Módulo de relés SONGLE (4 canais)</td>
       <td>Acionamento das cargas</td>
     </tr>
     <tr>
@@ -316,22 +316,21 @@ Previamente ao desenvolvimento da chocadeira, foi realizado um estudo do termist
 
 **Limitações:** o protótipo foi submetido a testes funcionais, sem validação de um ciclo completo de incubação, da uniformidade térmica ou da taxa de eclosão. O sistema não contempla o monitoramento da umidade.
 
-*Nota: a revisão posterior do firmware foi exclusivamente documental.*
-
-> **Segurança:** protótipo acadêmico com cargas de 220 V, sem proteção térmica independente ou fusível/disjuntor dedicado e sem validação para operação autônoma. O tratamento de falhas do firmware não substitui proteções independentes de hardware.
+> \*\*Segurança:\*\* protótipo acadêmico com cargas de 220 V, sem proteção térmica independente ou fusível/disjuntor dedicado e sem validação para operação autônoma. O tratamento de falhas do firmware não substitui proteções independentes de hardware.
 
 ## Autoria
 
 Projeto desenvolvido em grupo na Universidade Federal Rural do Semi-Árido (UFERSA), Campus Pau dos Ferros, na disciplina de Instrumentação.
 
-- [Stheffany da Câmara Guilhermino](https://github.com/cstherg)
-- [Pablo Geraldo Linhares do Nascimento Leite](https://github.com/pablonascimento1)
-- [Carlos Henrique de Queiroz](https://github.com/CarlossQueiroz)
+* [Stheffany da Câmara Guilhermino](https://github.com/cstherg)
+* [Pablo Geraldo Linhares do Nascimento Leite](https://github.com/pablonascimento1)
+* [Carlos Henrique de Queiroz](https://github.com/CarlossQueiroz)
 
 **Docente:** Prof. Dr. Francisco Carlos Gurgel da Silva Segundo.
 
 **Referências:** Steinhart, J. S.; Hart, S. R. *Calibration curves for thermistors* (1968); [ChocadeiraF1800](https://github.com/JV-ANUBIS/ChocadeiraF1800), referência mecânica consultada.
 
----
+\---
 
 <p align="center"><sub>UFERSA · Instrumentação · 2026</sub></p>
+
