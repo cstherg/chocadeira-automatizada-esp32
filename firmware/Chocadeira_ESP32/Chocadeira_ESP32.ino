@@ -6,9 +6,6 @@
 #include <math.h>
 #include <driver/gpio.h>
 
-// Chocadeira ESP32 — firmware V5.0
-// Validar interface 3,3 V, estado OFF no reset e proteção térmica independente. Testar sem 220 V.
-
 // Display oled
 
 #define SCREEN_WIDTH 128
